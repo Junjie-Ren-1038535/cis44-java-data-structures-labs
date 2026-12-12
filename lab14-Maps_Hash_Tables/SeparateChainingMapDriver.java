@@ -21,17 +21,22 @@ class SeparateChainingMap<K, V> implements MapADT<K, V> {
         return Math.abs(key.hashCode() % N);
     }
 
-    public int size() { return size; }
-    public boolean isEmpty() { return size == 0; }
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
 
     // TODO: Complete this method (O(1) expected time)
     public V get(K key) {
         // 1. Calculate the hash index (bucket).
         int hashedVal = hash(key);
-        LinkedList<Entry<K,V>> list = table.get(hashedVal);
-        for(int i = 0; i < list.size(); i++){
-            Entry<K,V> e = list.get(i);
-            if(e.getKey().equals(key)){
+        LinkedList<Entry<K, V>> list = table.get(hashedVal);
+        for (int i = 0; i < list.size(); i++) {
+            Entry<K, V> e = list.get(i);
+            if (e.getKey().equals(key)) {
                 return e.getValue();
             }
         }
@@ -46,19 +51,19 @@ class SeparateChainingMap<K, V> implements MapADT<K, V> {
     public V put(K key, V value) {
         int h = hash(key);
         LinkedList<Entry<K, V>> bucket = table.get(h);
-            // Check if key already exists in the bucket
-        for(Entry<K,V> e : bucket){
-            if(e.getKey().equals(key)){
+        // Check if key already exists in the bucket
+        for (Entry<K, V> e : bucket) {
+            if (e.getKey().equals(key)) {
                 V ret = e.getValue();
                 e.setValue(value);
                 return ret;
             }
         }
-        Entry<K,V> e = new Entry<>(key, value);
+        Entry<K, V> e = new Entry<>(key, value);
         bucket.add(0, e);
-        size ++;
+        size++;
         return null;
-            // Key is new: add to the front of the list
+        // Key is new: add to the front of the list
 
     }
 
@@ -86,35 +91,35 @@ class SeparateChainingMap<K, V> implements MapADT<K, V> {
 public class SeparateChainingMapDriver {
     public static void main() {
         System.out.println("Test SeparateChainingMap");
-        SeparateChainingMap<Integer, Character> map = new SeparateChainingMap<>();
-        map.put(11, 'A');
-        map.put(22, 'B');
-        map.put(33, 'C');
+        SeparateChainingMap<Integer, String> map = new SeparateChainingMap<>();
+        map.put(11, "A");
+        map.put(22, "B");
+        map.put(33, "C");
 
-        if(map.get(11).equals('A') && map.get(22).equals('B') && map.get(33).equals('C')){
-            System.out.println("Passed: map.get(11).equals('A') && map.get(22).equals('B') && map.get(33).equals('C')");
+        if (map.get(11).equals("A") && map.get(22).equals("B") && map.get(33).equals("C")) {
+            System.out.println("Passed: map.get(11).equals(A) && map.get(22).equals(B) && map.get(33).equals(C)");
         }
-        if(map.put(5, 'A') == null){
-            map.put(5, 'A');
-            System.out.println("Passed: map.put(5,'A')");
+        if (map.put(5, "A") == null) {
+            map.put(5, "A");
+            System.out.println("Passed: map.put(5,A)");
         }
-        if(map.put(7, 'B') == null){
-            map.put(7, 'B');
-            System.out.println("Passed: map.put(7,'B')");
+        if (map.put(7, "B") == null) {
+            map.put(7, "B");
+            System.out.println("Passed: map.put(7,B)");
         }
-        if(map.put(2, 'C') == null){
-            map.put(2, 'C');
-            System.out.println("Passed: map.put(2,'C')");
+        if (map.put(2, "C") == null) {
+            map.put(2, "C");
+            System.out.println("Passed: map.put(2,C)");
         }
-        if(map.put(2, 'E') == 'C'){
-            map.put(2, 'E');
-            System.out.println("Passed: map.put(2,'E')");
+        if (map.put(2, "E").equals("C")) {
+            map.put(2, "E");
+            System.out.println("Passed: map.put(2,E)");
         }
-        if(map.get(7) == 'B'){
+        if (map.get(7).equals("B")) {
             map.get(7);
             System.out.println("Passed: map.get(7)");
         }
-        if(map.remove(5) == 'A'){
+        if (map.remove(5).equals("A")) {
             map.remove(5);
             System.out.println("Passed: map.remove(5)");
         }
